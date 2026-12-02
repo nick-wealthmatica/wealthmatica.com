@@ -873,22 +873,24 @@
 
   /* ---------- contact ---------- */
   .contact-card {
+    max-width: 640px;
+    margin: 0 auto;
     background: var(--cream);
     color: var(--ink);
-    border-radius: 26px;
-    padding: 52px 40px;
+    border-radius: 24px;
+    padding: 36px 36px 32px;
     text-align: center;
     box-shadow: 0 16px 40px rgba(7, 32, 84, 0.4);
   }
 
   .contact-card .kicker { color: #5A67A0; }
 
-  .contact-card h2 { color: var(--ink); margin-bottom: 16px; }
+  .contact-card h2 { color: var(--ink); margin-bottom: 10px; font-size: clamp(1.6rem, 3.4vw, 2rem); }
 
   .contact-card > p {
     max-width: 480px;
-    margin: 0 auto 32px;
-    font-size: 1.05rem;
+    margin: 0 auto 22px;
+    font-size: 0.98rem;
     font-weight: 500;
     line-height: 1.6;
     color: #3B4874;
@@ -896,7 +898,7 @@
 
   .contact-form {
     max-width: 560px;
-    margin: 0 auto 30px;
+    margin: 0 auto 22px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -930,7 +932,7 @@
 
   .contact-form ::placeholder { color: #98A0BE; font-weight: 500; }
 
-  .contact-form textarea { resize: vertical; min-height: 130px; }
+  .contact-form textarea { resize: vertical; min-height: 96px; }
 
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
@@ -951,6 +953,8 @@
     font-weight: 700;
   }
 
+  .form-status:empty { display: none; }
+
   .form-status.ok { color: #1E7B34; }
   .form-status.err { color: #B3261E; }
 
@@ -960,7 +964,7 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: #8A90AC;
-    margin-bottom: 18px;
+    margin-bottom: 12px;
   }
 
   .contact-actions {
@@ -982,6 +986,120 @@
   }
 
   .btn-outline-navy:hover { background: rgba(18, 34, 78, 0.08); }
+
+  /* ---------- what i do + contact, side by side ---------- */
+  .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+    padding: 30px 0 70px;
+  }
+
+  .duo > section { padding: 0; min-width: 0; }
+
+  .swipe-hint {
+    display: none;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .duo #about { display: flex; flex-direction: column; }
+
+  .duo #about .kicker, .duo #about h2 { text-align: left; }
+
+  .duo #about h2 { font-size: clamp(1.7rem, 3.4vw, 2.15rem); margin-bottom: 20px; }
+
+  .duo .pillars { grid-template-columns: 1fr; gap: 12px; flex: 1; }
+
+  .duo .pillar { padding: 20px 22px; display: flex; flex-direction: column; justify-content: center; }
+
+  .duo .pillar h3 { margin-bottom: 7px; }
+
+  .duo .pillar p { font-size: 0.94rem; }
+
+  .duo .contact-card {
+    max-width: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .duo .contact-form { width: 100%; }
+
+  /* Inputs carry an intrinsic min width; let them shrink with the column. */
+  .contact-form input, .contact-form textarea { width: 100%; min-width: 0; }
+
+  .form-row > * { min-width: 0; }
+
+  /* The contact column gets narrow before the layout stacks: put name/email on their own lines. */
+  @media (max-width: 1080px) {
+    .duo .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- closing CTA: back to the community ---------- */
+  section.closer { padding: 0 0 24px; }
+
+  .h5-cta {
+    --gold: #D4A777;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 34px;
+    align-items: center;
+    padding: 40px 44px;
+    border-radius: 26px;
+    background:
+      radial-gradient(55% 130% at 100% 0%, rgba(212, 167, 119, 0.22) 0%, rgba(212, 167, 119, 0) 70%),
+      #070605;
+    border: 1px solid rgba(212, 167, 119, 0.22);
+    box-shadow: 0 24px 60px rgba(3, 14, 44, 0.5);
+    color: #FAFAFA;
+  }
+
+  .h5-cta > img { height: 76px; width: auto; }
+
+  .h5-cta .kicker { text-align: left; color: var(--gold); margin-bottom: 10px; }
+
+  .h5-cta h2 {
+    text-align: left;
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    margin-bottom: 10px;
+  }
+
+  .h5-cta h2 .g { color: var(--gold); }
+
+  .h5-cta p {
+    max-width: 460px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgba(250, 250, 250, 0.78);
+  }
+
+  .h5-cta-actions { display: flex; flex-direction: column; gap: 10px; min-width: 214px; }
+
+  .h5-cta-actions .btn { justify-content: center; }
+
+  .h5-cta-store {
+    margin-top: 2px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: rgba(250, 250, 250, 0.6);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+
+  .h5-cta-store:hover { color: var(--gold); }
 
   /* ---------- footer ---------- */
   footer {
@@ -1024,7 +1142,7 @@
     nav a { padding: 8px 10px; font-size: 0.86rem; }
     .brandmark { font-size: 1.02rem; gap: 9px; }
     .brandmark img { width: 32px; height: 32px; }
-    .contact-card { padding: 40px 24px; }
+    .contact-card { padding: 30px 20px 26px; }
     .portfolio-card { padding: 24px 18px 30px; }
     .pf-body { grid-template-columns: 1fr; gap: 30px; }
     .pf-stats { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; }
@@ -1063,6 +1181,51 @@
     .lens-x { position: relative; z-index: 1; justify-self: center; margin: -19px 0; width: 38px; height: 38px; font-size: 1.1rem; }
     .plans { grid-template-columns: 1fr; gap: 26px; }
     .plan { padding: 26px 22px 22px; }
+  }
+
+  @media (max-width: 860px) {
+    .duo { grid-template-columns: 1fr; gap: 44px; }
+  }
+
+  /* Phones: the three lanes become one swipeable row instead of a tall stack. */
+  @media (max-width: 760px) {
+    .duo #about h2 { margin-bottom: 16px; }
+    .duo .pillars {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: 0 -24px;
+      padding: 0 24px 4px;
+      scroll-padding: 0 24px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .duo .pillars::-webkit-scrollbar { display: none; }
+    .stickers {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin: -10px -24px -16px;
+      padding: 10px 24px 22px;
+      scroll-padding: 0 24px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .stickers::-webkit-scrollbar { display: none; }
+    .sticker { flex: 0 0 80%; scroll-snap-align: start; }
+    #socials h2 { margin-bottom: 26px; }
+    #socials .swipe-hint { text-align: center; }
+    .duo .pillar { flex: 0 0 80%; scroll-snap-align: start; justify-content: flex-start; padding: 18px 20px; }
+    .duo .pillar p { font-size: 0.9rem; }
+    .swipe-hint { display: block; }
+  }
+
+  @media (max-width: 760px) {
+    .h5-cta { grid-template-columns: 1fr; gap: 20px; padding: 30px 22px 26px; }
+    .h5-cta > img { height: 54px; }
+    .h5-cta-actions { min-width: 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1331,8 +1494,10 @@
           <span class="sticker-cta">Watch the channel</span>
         </a>
       </div>
+      <span class="swipe-hint" aria-hidden="true">Swipe for more &rarr;</span>
     </section>
 
+    <div class="duo">
     <section id="about">
       <span class="kicker">What I do</span>
       <h2>One brand, three lanes</h2>
@@ -1350,6 +1515,7 @@
           <p>Direct conversations with executives, investors, and operators&mdash;going beyond the headlines to uncover what matters next.</p>
         </div>
       </div>
+      <span class="swipe-hint" aria-hidden="true">Swipe for more &rarr;</span>
     </section>
 
     <section id="contact">
@@ -1380,6 +1546,24 @@
           <a class="btn btn-navy" href="https://x.com/wealthmatica" target="_blank" rel="noopener">
             DM me on X
           </a>
+        </div>
+      </div>
+    </section>
+    </div>
+
+    <section class="closer" id="join">
+      <div class="h5-cta">
+        <img src="h5-mark.png" alt="High Five Collective logo">
+        <div>
+          <span class="kicker">High Five Collective</span>
+          <h2>See my research <span class="g">first.</span></h2>
+          <p>Join Ronnie and me inside the community: portfolio alerts, deep dives and
+             CEO interviews, with technicals and fundamentals on every idea.</p>
+        </div>
+        <div class="h5-cta-actions">
+          <a class="btn btn-gold" href="https://whop.com/highfivecollective/platinum-collective-full-access/" target="_blank" rel="noopener">Join Platinum</a>
+          <a class="btn btn-gold-line" href="https://whop.com/highfivecollective/investing-collective-5a/" target="_blank" rel="noopener">Join Investing</a>
+          <a class="h5-cta-store" href="https://whop.com/highfivecollective" target="_blank" rel="noopener">Browse all memberships</a>
         </div>
       </div>
     </section>
